@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Локальный AI Usage Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">ЛОКАЛЬНЫЙ ДАШБОРД · UTC</p>
+        <h1>Расходы и квоты</h1>
+        <p class="subtitle">Данные официальных источников. Без оценок и модельных запросов.</p>
+      </div>
+      <button id="refresh" type="button"><span aria-hidden="true">↻</span> Обновить</button>
+    </header>
+    <nav class="period" aria-label="Период расхода">
+      <button class="selected" data-period="today">Сегодня</button>
+      <button data-period="week">Неделя</button>
+      <button data-period="month">Месяц</button>
+    </nav>
+    <section class="cards" aria-label="Провайдеры">
+      <article class="card" data-provider="openrouter">
+        <div class="card-head"><div class="brand orange">OR</div><div><h2>OpenRouter</h2><p>Баланс аккаунта</p></div><span class="state"></span></div>
+        <div class="metric"><strong class="balance">—</strong><span>доступно</span></div>
+        <div class="line"><span>Расход</span><strong class="spend">—</strong></div>
+        <p class="provider-link"><a href="https://openrouter.ai/settings/credits" target="_blank" rel="noreferrer">Проверить остаток в OpenRouter</a></p>
+        <p class="updated"></p>
+      </article>
+      <article class="card" data-provider="github">
+        <div class="card-head"><div class="brand dark">GH</div><div><h2>GitHub Copilot</h2><p>Личные AI Credits</p></div><span class="state"></span></div>
+        <div class="metric"><strong class="balance">—</strong><span class="quota-label">остаток квоты</span></div>
+        <div class="line"><span>Потреблено</span><strong class="spend">—</strong></div>
+        <div class="line"><span>Перерасход</span><strong class="overage">—</strong></div>
+        <div class="line"><span>До сброса:</span> <strong class="reset">—</strong></div>
+        <p class="provider-link"><a href="https://github.com/settings/billing" target="_blank" rel="noreferrer">Проверить остаток в GitHub</a></p>
+        <p class="updated"></p>
+      </article>
+      <article class="card" data-provider="chatgpt">
+        <div class="card-head"><div class="brand green">◎</div><div><h2>ChatGPT</h2><p>Лимиты подписки в Codex</p></div><span class="state"></span></div>
+        <ul class="windows" aria-label="Остаток и сброс по окнам"><li>—</li></ul>
+        <p class="codex-error" role="status"></p>
+        <div class="line" hidden><span>Токены</span><strong class="tokens">—</strong></div>
+        <p class="provider-link"><a href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noreferrer">Проверить остаток в Codex</a></p>
+        <p class="updated"></p>
+      </article>
+    </section>
+    <section class="activity">
+      <div class="section-head"><div><p class="eyebrow">РАСХОД ПО ДНЯМ</p><h2 id="days-heading">Выбранный период</h2></div><span id="period-label"></span></div>
+      <div class="days">
+        <table aria-labelledby="days-heading" aria-describedby="days-note">
+          <thead>
+            <tr>
+              <th scope="col">День</th>
+              <th scope="col">OpenAI (% и токены)</th>
+              <th scope="col">GitHub (AI Credit)</th>
+              <th scope="col">OpenRouter ($)</th>
+            </tr>
+          </thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+      <p id="days-status" role="status">Загрузка…</p>
+      <p id="days-note" class="detail">OpenAI: процент недельной квоты между замерами и общее число токенов по датам Codex. «—» означает отсутствие данных.</p>
+    </section>
+    <footer><span id="refresh-time">Лимиты Codex — каждые 5 минут; остальные источники — каждые 15 минут</span><span>Секреты остаются только на этом компьютере.</span></footer>
+  </main>
+</body>
+</html>
